@@ -57,7 +57,7 @@ const Login = () => {
         // Persist user profile + JWT token for authenticated API calls
         localStorage.setItem('systemUser', JSON.stringify(user)); // user object now includes `token`
 
-        navigate('/store-dashboard');
+        navigate('/dashboard');
       } else {
         const error = await response.json().catch(() => ({ error: 'Invalid credentials' }));
         alert(error.error || 'Invalid credentials');
