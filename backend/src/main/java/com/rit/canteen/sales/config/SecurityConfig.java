@@ -82,6 +82,8 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.PUT, "/api/auth/users/*").authenticated()
                 .requestMatchers(HttpMethod.PUT, "/api/orders/*").authenticated()
                 .requestMatchers(HttpMethod.POST, "/api/orders/*/cancel").authenticated()
+                .requestMatchers("/api/developer-keys/**").authenticated()
+                .requestMatchers("/api/developer/v1/**").permitAll()
                 .requestMatchers("/api/counter/**").hasAnyRole("MASTER", "MANAGER", "STAFF")
 
                 // ── STAFF/MANAGER/MASTER: All other management APIs ──
