@@ -5,8 +5,10 @@ interface AuthContextType {
   user: User | null;
   isLoading: boolean;
   checkUserExists: (mobileNumber: string) => Promise<{ success: boolean; userExists: boolean; message: string }>;
+  checkEmailExists: (email: string) => Promise<{ exists: boolean }>;
   login: (mobileNumber: string, pin: string) => Promise<{ success: boolean; message: string; isSuspended?: boolean }>;
   register: (mobileNumber: string, name: string, pin: string) => Promise<{ success: boolean; message: string }>;
+  loginWithGoogle: (email: string, name: string, mobileNumber?: string) => Promise<{ success: boolean; message: string; isSuspended?: boolean }>;
   logout: () => void;
   changePin: (currentPin: string, newPin: string) => Promise<{ success: boolean; message: string }>;
   updateProfile: (name: string, mobileNumber: string) => Promise<{ success: boolean; message: string }>;
@@ -79,6 +81,50 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
+  const checkEmailExists = async (email: string) => {
+    try {
+      const response = await fetch(`${API_BASE_URL}/check-email`, { cache: 'no-store',
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+      });
+      return await response.json();
+    } catch (error) {
+      return { exists: false };
+    }
+  };
+
+  const loginWithGoogle = async (email: string, name: string, mobileNumber?: string) => {
+    try {
+      const response = await fetch(`${API_BASE_URL}/firebase-login`, { cache: 'no-store',
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, name, mobileNumber }),
+      });
+      const data = await response.json();
+      if (data.success && data.user) {
+        const mappedUser: User = {
+          id: data.user.id,
+          name: data.user.name,
+          mobileNumber: data.user.mobileNumber,
+          isLoggedIn: data.user.isLoggedIn || data.user.loggedIn || true,
+          isSuspended: data.user.isSuspended || data.user.suspended || false,
+          ritzTokenBalance: data.user.ritzTokenBalance,
+          membership: data.user.membership
+        };
+        setUser(mappedUser);
+        localStorage.setItem('user', JSON.stringify(mappedUser));
+        if (data.token) {
+          localStorage.setItem('token', data.token);
+        }
+        return { success: true, message: data.message };
+      }
+      return { success: false, message: data.message || 'Google Login failed', isSuspended: data.suspended || data.isSuspended };
+    } catch (error) {
+      return { success: false, message: 'Network error. Please try again.' };
+    }
+  };
+
   const logout = () => {
     if (user) {
       const token = localStorage.getItem('token');
@@ -136,7 +182,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           mobileNumber: updatedUserDto.mobileNumber,
           isLoggedIn: updatedUserDto.loggedIn,
           isSuspended: updatedUserDto.suspended,
-          ritzTokenBalance: updatedUserDto.ritzTokenBalance
+          ritzTokenBalance: updatedUserDto.ritzTokenBalance,
+          membership: updatedUserDto.membership
         };
         setUser(updatedUser);
         localStorage.setItem('user', JSON.stringify(updatedUser));
@@ -169,7 +216,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           mobileNumber: data.mobileNumber,
           isLoggedIn: data.isLoggedIn || data.loggedIn || true,
           isSuspended: data.isSuspended || data.suspended,
-          ritzTokenBalance: data.ritzTokenBalance
+          ritzTokenBalance: data.ritzTokenBalance,
+          membership: data.membership
         };
 
         // Update state and localStorage
@@ -218,7 +266,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [user]);
 
   return (
-    <AuthContext.Provider value={{ user, isLoading, checkUserExists, login, register, logout, changePin, updateProfile, refreshUser }}>
+    <AuthContext.Provider value={{ user, isLoading, checkUserExists, checkEmailExists, login, register, loginWithGoogle, logout, changePin, updateProfile, refreshUser }}>
       {children}
     </AuthContext.Provider>
   );

@@ -39,6 +39,7 @@ export interface User {
   isLoggedIn: boolean;
   isSuspended: boolean;
   ritzTokenBalance: number;
+  membership?: string;
 }
 
 export interface Stall {

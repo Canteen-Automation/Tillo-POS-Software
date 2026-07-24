@@ -442,3 +442,49 @@
   object-fit: contain;
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.05));
 }
+
+.google-signin-wrapper {
+  margin-top: 12px;
+  display: flex;
+  justify-content: center;
+}
+
+.google-login-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 16px;
+  background-color: #ffffff;
+  border: 1px solid rgba(0, 24, 40, 0.15);
+  border-radius: 18px;
+  color: #1e293b;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 4px 12px rgba(35, 22, 81, 0.05);
+}
+
+.google-login-btn:hover:not(:disabled) {
+  background-color: #f8fafc;
+  border-color: rgba(35, 22, 81, 0.25);
+  box-shadow: 0 10px 20px rgba(35, 22, 81, 0.1);
+  transform: translateY(-2px);
+}
+
+.google-login-btn:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 4px 12px rgba(35, 22, 81, 0.05);
+}
+
+.google-login-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.google-icon {
+  width: 20px;
+  height: 20px;
+}

@@ -40,6 +40,12 @@ public class User {
     @Column(nullable = false, columnDefinition = "boolean default false")
     private boolean isSuspended = false;
 
+    @Column(unique = true, nullable = true)
+    private String email;
+
+    @Column(nullable = true)
+    private String membership;
+
     @Column(nullable = true)
     private LocalDateTime lastLoginAt;
 
@@ -74,6 +80,12 @@ public class User {
 
     public LocalDateTime getLastLoginAt() { return lastLoginAt; }
     public void setLastLoginAt(LocalDateTime lastLoginAt) { this.lastLoginAt = lastLoginAt; }
+
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+
+    public String getMembership() { return membership; }
+    public void setMembership(String membership) { this.membership = membership; }
 
     @PrePersist
     protected void onCreate() {

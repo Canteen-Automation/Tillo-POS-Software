@@ -126,6 +126,40 @@ public class UserController {
         }
     }
 
+    @PostMapping("/check-email")
+    public ResponseEntity<?> checkEmailExists(@RequestBody Map<String, String> body) {
+        String email = body.get("email");
+        if (email == null || email.trim().isEmpty()) {
+            return ResponseEntity.badRequest().body(Map.of("error", "Email is required"));
+        }
+        boolean exists = userService.existsByEmail(email);
+        return ResponseEntity.ok(Map.of("exists", exists));
+    }
+
+    @PostMapping("/firebase-login")
+    public ResponseEntity<?> firebaseLogin(@RequestBody Map<String, String> body) {
+        String email = body.get("email");
+        String name = body.get("name");
+        String mobileNumber = body.get("mobileNumber"); // optional, supplied on first login
+        
+        if (email == null || email.trim().isEmpty()) {
+            return ResponseEntity.badRequest().body(Map.of("error", "Email is required"));
+        }
+        
+        LoginResponse response = userService.firebaseLoginOrCreate(email, name, mobileNumber);
+        if (response.isSuccess()) {
+            Long userId = response.getUser() != null ? response.getUser().getId() : null;
+            String userMobile = response.getUser() != null ? response.getUser().getMobileNumber() : "";
+            if (userId != null) {
+                String token = jwtUtil.generateUserToken(userId, userMobile);
+                response.setToken(token);
+            }
+            return ResponseEntity.ok(response);
+        } else {
+            return ResponseEntity.badRequest().body(response);
+        }
+    }
+
     @PostMapping("/logout")
     public ResponseEntity<LoginResponse> logout(@Valid @RequestBody LoginRequest request) {
         LoginResponse response = userService.logout(request.getMobileNumber());

@@ -7,7 +7,6 @@ import {
   LogOut, 
   ChevronRight,
   Phone,
-  ShieldCheck,
   X,
   User as UserIcon,
   Wallet
@@ -78,7 +77,6 @@ const ProfileScreen: React.FC = () => {
   const menuItems = [
     { icon: ShoppingBag, label: 'My Orders', sub: 'View order history', path: '/orders' },
     { icon: Wallet, label: 'My Wallet', sub: 'Ritz Tokens & History', path: '/wallet' },
-    { icon: ShieldCheck, label: 'Account Security', sub: 'Change Security PIN', path: '/change-pin' },
     { icon: Settings, label: 'Preferences', sub: 'Dark Mode, Language', path: '/preferences' },
     { icon: HelpCircle, label: 'Help & Support', sub: 'FAQs, Contact Us', path: '#' }
   ];
@@ -97,7 +95,12 @@ const ProfileScreen: React.FC = () => {
               </div>
             </div>
             <div className="profile-info">
-              <h2 className="user-name">{user?.name || 'User Name'}</h2>
+              <div className="profile-name-row">
+                <h2 className="user-name">{user?.name || 'User Name'}</h2>
+                <span className={`membership-tag ${user?.membership === 'Guest Member' ? 'guest' : 'regular'}`}>
+                  {user?.membership || 'Member'}
+                </span>
+              </div>
               <div className="user-contact">
                 <span className="contact-item"><Phone size={14} /> {user?.mobileNumber || '+91 XXXXX XXXXX'}</span>
               </div>

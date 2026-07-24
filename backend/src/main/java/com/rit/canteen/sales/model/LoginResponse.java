@@ -49,6 +49,7 @@ public class LoginResponse {
         private boolean isLoggedIn;
         private boolean isSuspended;
         private java.math.BigDecimal ritzTokenBalance;
+        private String membership;
 
         public UserDto() {}
 
@@ -59,6 +60,16 @@ public class LoginResponse {
             this.isLoggedIn = isLoggedIn;
             this.isSuspended = isSuspended;
             this.ritzTokenBalance = ritzTokenBalance;
+        }
+
+        public UserDto(Long id, String mobileNumber, String name, boolean isLoggedIn, boolean isSuspended, java.math.BigDecimal ritzTokenBalance, String membership) {
+            this.id = id;
+            this.mobileNumber = mobileNumber;
+            this.name = name;
+            this.isLoggedIn = isLoggedIn;
+            this.isSuspended = isSuspended;
+            this.ritzTokenBalance = ritzTokenBalance;
+            this.membership = membership;
         }
 
         public Long getId() { return id; }
@@ -74,9 +85,12 @@ public class LoginResponse {
         public void setLoggedIn(boolean loggedIn) { this.isLoggedIn = loggedIn; }
 
         public boolean isSuspended() { return isSuspended; }
-        public void setSuspended(boolean suspended) { isSuspended = suspended; }
+        public void setSuspended(boolean suspended) { this.isSuspended = suspended; }
 
         public java.math.BigDecimal getRitzTokenBalance() { return ritzTokenBalance; }
         public void setRitzTokenBalance(java.math.BigDecimal ritzTokenBalance) { this.ritzTokenBalance = ritzTokenBalance; }
+
+        public String getMembership() { return membership; }
+        public void setMembership(String membership) { this.membership = membership; }
     }
 }

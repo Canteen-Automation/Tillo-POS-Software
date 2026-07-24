@@ -61,7 +61,7 @@ public class UserService {
         userRepository.save(user);
 
         LoginResponse.UserDto userDto = new LoginResponse.UserDto(
-                user.getId(), user.getMobileNumber(), user.getName(), user.isLoggedIn(), user.isSuspended(), user.getRitzTokenBalance()
+                user.getId(), user.getMobileNumber(), user.getName(), user.isLoggedIn(), user.isSuspended(), user.getRitzTokenBalance(), user.getMembership()
         );
 
         return new LoginResponse(true, "Registration successful. You are now logged in.", userDto);
@@ -81,7 +81,7 @@ public class UserService {
 
         if (user.isSuspended()) {
             LoginResponse.UserDto userDto = new LoginResponse.UserDto(
-                user.getId(), user.getMobileNumber(), user.getName(), user.isLoggedIn(), user.isSuspended(), user.getRitzTokenBalance()
+                user.getId(), user.getMobileNumber(), user.getName(), user.isLoggedIn(), user.isSuspended(), user.getRitzTokenBalance(), user.getMembership()
             );
             return new LoginResponse(false, "Your account has been suspended. Please contact the administrator.", userDto);
         }
@@ -95,7 +95,7 @@ public class UserService {
         userRepository.save(user);
 
         LoginResponse.UserDto userDto = new LoginResponse.UserDto(
-                user.getId(), user.getMobileNumber(), user.getName(), user.isLoggedIn(), user.isSuspended(), user.getRitzTokenBalance()
+                user.getId(), user.getMobileNumber(), user.getName(), user.isLoggedIn(), user.isSuspended(), user.getRitzTokenBalance(), user.getMembership()
         );
 
         return new LoginResponse(true, "Login successful.", userDto);
@@ -161,7 +161,7 @@ public class UserService {
             return null;
         }
         User user = userOpt.get();
-        return new LoginResponse.UserDto(user.getId(), user.getMobileNumber(), user.getName(), user.isLoggedIn(), user.isSuspended(), user.getRitzTokenBalance());
+        return new LoginResponse.UserDto(user.getId(), user.getMobileNumber(), user.getName(), user.isLoggedIn(), user.isSuspended(), user.getRitzTokenBalance(), user.getMembership());
     }
 
     /**
@@ -181,7 +181,8 @@ public class UserService {
                 user.getName(), 
                 user.isLoggedIn(),
                 user.isSuspended(),
-                user.getRitzTokenBalance()
+                user.getRitzTokenBalance(),
+                user.getMembership()
         ));
     }
 
@@ -220,7 +221,7 @@ public class UserService {
         }
 
         userRepository.save(user);
-        return new LoginResponse.UserDto(user.getId(), user.getMobileNumber(), user.getName(), user.isLoggedIn(), user.isSuspended(), user.getRitzTokenBalance());
+        return new LoginResponse.UserDto(user.getId(), user.getMobileNumber(), user.getName(), user.isLoggedIn(), user.isSuspended(), user.getRitzTokenBalance(), user.getMembership());
     }
 
     /**
@@ -241,7 +242,7 @@ public class UserService {
         }
         
         userRepository.save(user);
-        return new LoginResponse.UserDto(user.getId(), user.getMobileNumber(), user.getName(), user.isLoggedIn(), user.isSuspended(), user.getRitzTokenBalance());
+        return new LoginResponse.UserDto(user.getId(), user.getMobileNumber(), user.getName(), user.isLoggedIn(), user.isSuspended(), user.getRitzTokenBalance(), user.getMembership());
     }
 
     /**
@@ -264,5 +265,60 @@ public class UserService {
     public void deleteUser(Long userId) {
         userRepository.deleteById(userId);
     }
-}
 
+    /**
+     * Authenticate or create a customer user via Firebase/Google login.
+     */
+    public boolean existsByEmail(String email) {
+        if (email == null) return false;
+        return userRepository.existsByEmail(email.trim().toLowerCase());
+    }
+
+    public LoginResponse firebaseLoginOrCreate(String email, String name, String mobileNumber) {
+        if (email == null || email.isBlank()) {
+            return new LoginResponse(false, "Email is required for Google authentication.");
+        }
+
+        String cleanEmail = email.trim().toLowerCase();
+        String finalName = name != null ? name : "Google User";
+        String membership = "Member"; // Everyone is classified as a normal Member now
+
+        Optional<User> userOpt = userRepository.findByEmail(cleanEmail);
+        User user;
+
+        if (userOpt.isPresent()) {
+            user = userOpt.get();
+            if (user.isSuspended()) {
+                return new LoginResponse(false, "Your account has been suspended. Please contact the administrator.");
+            }
+            user.setName(finalName);
+            user.setMembership(membership);
+            user.setLoggedIn(true);
+            user.setLastLoginAt(LocalDateTime.now());
+            userRepository.save(user);
+        } else {
+            if (mobileNumber == null || !mobileNumber.matches("^[0-9]{10}$")) {
+                return new LoginResponse(false, "A valid 10-digit mobile number is required for first-time registration.");
+            }
+            if (userRepository.existsByMobileNumber(mobileNumber)) {
+                return new LoginResponse(false, "This mobile number is already registered to another account.");
+            }
+
+            user = new User();
+            user.setEmail(cleanEmail);
+            user.setName(finalName);
+            user.setMembership(membership);
+            user.setMobileNumber(mobileNumber);
+            user.setPinHash(passwordEncoder.encode(java.util.UUID.randomUUID().toString()));
+            user.setLoggedIn(true);
+            user.setLastLoginAt(LocalDateTime.now());
+            userRepository.save(user);
+        }
+
+        LoginResponse.UserDto userDto = new LoginResponse.UserDto(
+                user.getId(), user.getMobileNumber(), user.getName(), user.isLoggedIn(), user.isSuspended(), user.getRitzTokenBalance(), user.getMembership()
+        );
+
+        return new LoginResponse(true, "Login successful.", userDto);
+    }
+}

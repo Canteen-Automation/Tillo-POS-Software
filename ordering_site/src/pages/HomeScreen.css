@@ -429,3 +429,16 @@
 .feedback-snackbar-action {
   color: var(--primary);
 }
+
+.guest-banner-text {
+  font-size: 0.8rem;
+  margin-top: 10px;
+  color: #ef6c37;
+  font-weight: 700;
+  line-height: 1.4;
+  background: rgba(239, 108, 55, 0.08);
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(239, 108, 55, 0.15);
+  text-align: left;
+}

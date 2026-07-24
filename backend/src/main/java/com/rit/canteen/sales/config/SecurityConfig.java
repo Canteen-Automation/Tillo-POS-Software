@@ -44,6 +44,8 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.POST, "/api/auth/check").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/auth/register").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/auth/firebase-login").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/auth/check-email").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/auth/logout").permitAll()
 
                 // ── PUBLIC: Real-time stock updates (SSE — read-only, ordering app listens) ──

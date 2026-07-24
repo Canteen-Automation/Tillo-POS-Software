@@ -342,3 +342,29 @@
   opacity: 0.7;
   cursor: not-allowed;
 }
+
+.profile-name-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.membership-tag {
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.membership-tag.guest {
+  background: rgba(239, 108, 55, 0.1);
+  color: #ef6c37;
+}
+
+.membership-tag.regular {
+  background: rgba(8, 168, 80, 0.1);
+  color: #08a850;
+}
