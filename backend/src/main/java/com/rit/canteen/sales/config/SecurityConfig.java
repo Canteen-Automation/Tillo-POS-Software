@@ -62,6 +62,10 @@ public class SecurityConfig {
                 // ── PUBLIC: Device log ingestion (ESP32 Bill-Bot devices, no JWT) ──
                 .requestMatchers(HttpMethod.POST, "/api/device-logs").permitAll()
 
+                // ── PUBLIC: Razorpay webhook (authenticated via X-Razorpay-Signature) ──
+                .requestMatchers(HttpMethod.POST, "/api/payments/webhook").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/payments/config").permitAll()
+
                 // ── PUBLIC: Notifications read (admin frontend polls this before login guard kicks in) ──
                 .requestMatchers(HttpMethod.GET, "/api/notifications/**").permitAll()
 
@@ -76,6 +80,9 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.GET, "/api/wallet/balance/**").authenticated()
                 .requestMatchers(HttpMethod.GET, "/api/wallet/transactions/**").authenticated()
                 .requestMatchers(HttpMethod.POST, "/api/wallet/topup").authenticated()
+                .requestMatchers(HttpMethod.POST, "/api/payments/create").authenticated()
+                .requestMatchers(HttpMethod.POST, "/api/payments/verify").authenticated()
+                .requestMatchers(HttpMethod.GET, "/api/payments/history").authenticated()
                 .requestMatchers(HttpMethod.POST, "/api/coupons/redeem").authenticated()
                 .requestMatchers(HttpMethod.POST, "/api/feedback/**").authenticated()
                 .requestMatchers(HttpMethod.GET, "/api/feedback/**").authenticated()

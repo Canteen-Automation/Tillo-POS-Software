@@ -48,6 +48,9 @@ public class OrderController {
     @Autowired
     private TokenService tokenService;
 
+    @Autowired
+    private com.rit.canteen.sales.service.OrderPlacementService orderPlacementService;
+
     private static final ThreadLocal<List<Map<String, Object>>> requestConflicts = new ThreadLocal<>();
 
     // ── STAFF/MASTER: all orders ──────────────────────────────────────────
@@ -138,105 +141,42 @@ public class OrderController {
             order.setOrderType("POS");
         }
 
-        if (order.getItems() == null || order.getItems().isEmpty()) {
-            return ResponseEntity.badRequest().body(Map.of("success", false, "message", "Order must have items"));
-        }
-
-        // ── SECURITY: Server-side price verification ──────────────────────
-        BigDecimal serverTotal = BigDecimal.ZERO;
-        for (OrderItem item : order.getItems()) {
-            if (item.getProductId() != null) {
-                Optional<Product> productOpt = productRepository.findById(item.getProductId());
-                if (productOpt.isEmpty()) {
-                    return ResponseEntity.badRequest().body(Map.of(
-                        "success", false, "message", "Product not found: " + item.getProductId()));
-                }
-                Product product = productOpt.get();
-                // Use offer price if present, otherwise base price
-                BigDecimal unitPrice = (product.getOfferPrice() != null && product.getOfferPrice().compareTo(BigDecimal.ZERO) > 0)
-                    ? product.getOfferPrice() : product.getPrice();
-                
-                // Add parcel fee if selected and parcellable
-                if (item.getProductName() != null && item.getProductName().endsWith(" (Parcel)") && product.isParcellable()) {
-                    unitPrice = unitPrice.add(BigDecimal.valueOf(5));
-                }
-                
-                // Update item's saved price so it reflects the unitPrice + parcel fee
-                item.setPrice(unitPrice);
-                
-                serverTotal = serverTotal.add(unitPrice.multiply(BigDecimal.valueOf(item.getQuantity())));
-            }
-        }
-
-        // Allow ±5 tolerance for rounding differences
-        if (serverTotal.subtract(order.getTotalAmount()).abs().compareTo(new BigDecimal("5")) > 0) {
+        // Customers cannot mark an order as paid via RAZORPAY without going through PaymentController
+        if (!isStaff() && order.getPaymentMethod() != null
+                && !"RITZ_TOKEN".equalsIgnoreCase(order.getPaymentMethod())) {
             return ResponseEntity.badRequest().body(Map.of(
                 "success", false,
-                "message", "Price mismatch detected. Please refresh and try again.",
-                "serverTotal", serverTotal,
-                "clientTotal", order.getTotalAmount()
+                "message", "Online payments must be completed via Razorpay checkout first."
             ));
         }
-        // Always use server-calculated total
-        order.setTotalAmount(serverTotal);
 
-        // ── Stock check & update ──────────────────────────────────────────
-        List<Map<String, Object>> stockConflicts = new ArrayList<>();
-        requestConflicts.remove();
-
-        for (OrderItem item : order.getItems()) {
-            Long productId = item.getProductId();
-            if (productId != null) {
-                int updatedRows = productRepository.decrementStock(productId, item.getQuantity());
-                if (updatedRows == 0) {
-                    Product p = productRepository.findById(productId).orElse(null);
-                    int left = (p != null && p.getStock() != null) ? p.getStock() : 0;
-                    Map<String, Object> conflict = new HashMap<>();
-                    conflict.put("productId", productId);
-                    conflict.put("productName", item.getProductName());
-                    conflict.put("requested", item.getQuantity());
-                    conflict.put("available", left);
-                    stockConflicts.add(conflict);
-                }
-            }
+        if (order.getPaymentMethod() == null || order.getPaymentMethod().isBlank()) {
+            order.setPaymentMethod(isStaff() ? "CASH" : "RITZ_TOKEN");
         }
 
-        if (!stockConflicts.isEmpty()) {
-            requestConflicts.set(stockConflicts);
+        try {
+            var result = orderPlacementService.placeOrder(order, true);
+            if (!result.success) {
+                Map<String, Object> body = new HashMap<>();
+                body.put("success", false);
+                body.put("message", result.message);
+                if (result.errorType != null) body.put("errorType", result.errorType);
+                if (result.conflicts != null) body.put("conflicts", result.conflicts);
+                if (result.serverTotal != null) body.put("serverTotal", result.serverTotal);
+                return ResponseEntity.badRequest().body(body);
+            }
+            return ResponseEntity.ok(Map.of(
+                "success", true,
+                "orderNumber", result.orderNumber,
+                "displayOrderId", result.displayOrderId,
+                "message", "Order placed successfully"
+            ));
+        } catch (com.rit.canteen.sales.service.OrderPlacementService.StockConflictException e) {
+            requestConflicts.set(e.conflicts);
             throw new RuntimeException("CONCURRENCY_STOCK_FAILURE");
+        } catch (com.rit.canteen.sales.service.OrderPlacementService.InsufficientTokensException e) {
+            throw new RuntimeException("INSUFFICIENT_TOKENS");
         }
-
-        // ── Complete Order Details ────────────────────────────────────────
-        for (OrderItem item : order.getItems()) {
-            item.setOrder(order);
-            if (item.getStallName() == null || item.getStallName().isEmpty() || item.getStallName().equals("Unknown Stall")) {
-                item.setStallName("RIT Canteen");
-            }
-        }
-
-        LocalDateTime now = LocalDateTime.now();
-        order.setCreatedAt(now);
-        LocalDateTime startOfDay = now.toLocalDate().atStartOfDay();
-        long todaysOrderCount = orderRepository.countByCreatedAtGreaterThanEqual(startOfDay);
-        order.setDisplayOrderId(String.format("%03d", todaysOrderCount + 1));
-
-        // ── Token payment ────────────────────────────────────────────────
-        if ("RITZ_TOKEN".equals(order.getPaymentMethod())) {
-            try {
-                tokenService.spend(order.getUserId(), order.getTotalAmount(), "ORD-" + order.getDisplayOrderId());
-            } catch (RuntimeException e) {
-                if ("INSUFFICIENT_TOKENS".equals(e.getMessage())) throw new RuntimeException("INSUFFICIENT_TOKENS");
-                throw e;
-            }
-        }
-
-        Order savedOrder = orderRepository.save(order);
-        return ResponseEntity.ok(Map.of(
-            "success", true,
-            "orderNumber", savedOrder.getOrderNumber(),
-            "displayOrderId", savedOrder.getDisplayOrderId(),
-            "message", "Order placed successfully"
-        ));
     }
 
     // ── CUSTOMER: own orders ──────────────────────────────────────────────

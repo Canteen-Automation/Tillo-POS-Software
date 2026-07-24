@@ -9,11 +9,15 @@ import org.springframework.stereotype.Repository;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface TokenTransactionRepository extends JpaRepository<TokenTransaction, Long> {
     List<TokenTransaction> findByUserIdOrderByTimestampDesc(Long userId);
     List<TokenTransaction> findAllByOrderByTimestampDesc();
+
+    Optional<TokenTransaction> findByReferenceId(String referenceId);
+    boolean existsByReferenceId(String referenceId);
 
     @Query("SELECT SUM(t.amount) FROM TokenTransaction t WHERE t.type = :type")
     BigDecimal sumByType(@Param("type") TokenTransaction.TransactionType type);

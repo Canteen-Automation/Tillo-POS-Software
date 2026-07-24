@@ -7,11 +7,38 @@ import './SuccessScreen.css';
 const SuccessScreen: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const state = location.state || {};
-  const orderNumber = state.orderNumber || 'ORD-TEST-UUID';
-  const displayOrderId = state.displayOrderId || '000';
+  const state = (location.state || {}) as {
+    orderNumber?: string;
+    displayOrderId?: string;
+    archived?: boolean;
+    status?: string;
+    paymentMethod?: string;
+  };
+
+  // QR is only shown when we have a real order from a successful placement
+  const orderNumber = state.orderNumber;
+  const displayOrderId = state.displayOrderId;
+  const hasValidOrder = Boolean(orderNumber && displayOrderId);
   const archived = state.archived || false;
   const status = (state.status || 'PAID').toUpperCase();
+
+  if (!hasValidOrder) {
+    return (
+      <div className="container success-page">
+        <div className="success-content">
+          <h1 className="success-title">No order to show</h1>
+          <p className="qr-hint">
+            Order QR codes appear only after a successful payment and order confirmation.
+          </p>
+          <div className="success-actions">
+            <button className="primary-button" onClick={() => navigate('/')}>
+              <Home size={18} /> Back to Home
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="container success-page">
@@ -26,7 +53,7 @@ const SuccessScreen: React.FC = () => {
         <div className={`qr-container ${status === 'COMPLETED' ? 'qr-completed' : ''} ${status === 'CANCELLED' ? 'qr-cancelled' : ''} ${archived ? 'qr-expired' : ''}`}>
           <div className="qr-wrapper-inner">
             <QRCodeCanvas 
-              value={orderNumber} 
+              value={orderNumber!} 
               size={200}
               level={"H"}
               includeMargin={true}

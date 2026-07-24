@@ -70,9 +70,21 @@ public class WalletController {
         return ResponseEntity.ok(userList);
     }
 
+    /**
+     * Manual / admin wallet credit.
+     * Customers MUST use Razorpay via POST /api/payments/create (purpose=WALLET_TOPUP).
+     * Free top-up is restricted to staff/manager/master only.
+     */
     @PostMapping("/topup")
     public ResponseEntity<?> topUp(@RequestBody Map<String, Object> request) {
         try {
+            if (!isStaff()) {
+                return ResponseEntity.status(403).body(Map.of(
+                    "success", false,
+                    "error", "Customer wallet top-up requires online payment. Use the Top Up screen (Razorpay)."
+                ));
+            }
+
             Long userId = Long.valueOf(request.get("userId").toString());
             if (!canAccessUser(userId)) {
                 return ResponseEntity.status(403).body(Map.of("error", "Access denied"));
@@ -88,7 +100,7 @@ public class WalletController {
                     Map.of("error", "Single transaction limit exceeded (Max: 5,000 Ritz Tokens)"));
             }
 
-            String ref = request.getOrDefault("referenceId", "TOPUP-" + System.currentTimeMillis()).toString();
+            String ref = request.getOrDefault("referenceId", "TOPUP-STAFF-" + System.currentTimeMillis()).toString();
             User updatedUser = tokenService.topUp(userId, amount, ref);
             return ResponseEntity.ok(Map.of(
                 "success", true,
@@ -98,6 +110,19 @@ public class WalletController {
         } catch (Exception e) {
             return ResponseEntity.status(500).body(Map.of("error", e.getMessage()));
         }
+    }
+
+    private boolean isStaff() {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth == null || !auth.isAuthenticated()) return false;
+        if (auth.getDetails() instanceof Claims claims) {
+            String role = (String) claims.get("role");
+            return "MASTER".equals(role) || "MANAGER".equals(role) || "STAFF".equals(role);
+        }
+        return auth.getAuthorities().stream()
+            .anyMatch(a -> a.getAuthority().equals("ROLE_MASTER")
+                       || a.getAuthority().equals("ROLE_MANAGER")
+                       || a.getAuthority().equals("ROLE_STAFF"));
     }
 
     @GetMapping("/transactions/all")

@@ -31,3 +31,9 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Razorpay secrets (NEVER commit live keys) ###
+razorpay.env
+
+### Logs ###
+*.log

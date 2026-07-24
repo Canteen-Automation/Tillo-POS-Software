@@ -1,3 +1,7 @@
+*.log
+.env.*
+backend/razorpay.env
+backend/src/main/resources/application-local.properties
+counter-frontend/.env
 ordering-site/*
 ordering_site/
-counter-frontend/
