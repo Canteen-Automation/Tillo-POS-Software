@@ -40,6 +40,9 @@ public class DeveloperApiKey {
 
     private LocalDateTime lastUsedAt;
 
+    @Column(nullable = true)
+    private Long appId;
+
     public DeveloperApiKey() {}
 
     @PrePersist
@@ -133,5 +136,13 @@ public class DeveloperApiKey {
 
     public void setPermissions(String permissions) {
         this.permissions = permissions;
+    }
+
+    public Long getAppId() {
+        return appId;
+    }
+
+    public void setAppId(Long appId) {
+        this.appId = appId;
     }
 }

@@ -9,6 +9,9 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
+import com.rit.canteen.sales.model.DeveloperApiLog;
+import com.rit.canteen.sales.repository.DeveloperApiLogRepository;
+
 import java.util.List;
 import java.util.Map;
 
@@ -18,6 +21,30 @@ public class DeveloperApiKeyController {
 
     @Autowired
     private DeveloperApiKeyService keyService;
+
+    @Autowired
+    private DeveloperApiLogRepository logRepository;
+
+    @GetMapping("/logs")
+    public ResponseEntity<?> listLogs(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size) {
+        UserContext context = getUserContext();
+        if (context == null) {
+            return ResponseEntity.status(401).body(Map.of("error", "Unauthorized"));
+        }
+        org.springframework.data.domain.Pageable pageable = org.springframework.data.domain.PageRequest.of(
+                page, size, org.springframework.data.domain.Sort.by("timestamp").descending());
+        org.springframework.data.domain.Page<DeveloperApiLog> logPage = logRepository.findByUserIdAndUserType(
+                context.userId, context.userType, pageable);
+        return ResponseEntity.ok(Map.of(
+                "content", logPage.getContent(),
+                "currentPage", logPage.getNumber(),
+                "totalItems", logPage.getTotalElements(),
+                "totalPages", logPage.getTotalPages(),
+                "pageSize", logPage.getSize()
+        ));
+    }
 
     @GetMapping
     public ResponseEntity<?> listKeys() {
@@ -56,8 +83,17 @@ public class DeveloperApiKeyController {
             permissions = "READ_PRODUCTS,READ_STALLS,READ_ORDERS,READ_WALLETS";
         }
 
+        Long appId = null;
+        if (body.containsKey("appId") && body.get("appId") != null) {
+            try {
+                appId = Long.valueOf(body.get("appId").toString());
+            } catch (NumberFormatException e) {
+                // ignore
+            }
+        }
+
         try {
-            DeveloperApiKey newKey = keyService.createKey(context.userId, context.userType, context.identifier, name, writeAccess, permissions);
+            DeveloperApiKey newKey = keyService.createKey(context.userId, context.userType, context.identifier, name, writeAccess, permissions, appId);
             return ResponseEntity.status(201).body(newKey);
         } catch (IllegalStateException e) {
             return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));

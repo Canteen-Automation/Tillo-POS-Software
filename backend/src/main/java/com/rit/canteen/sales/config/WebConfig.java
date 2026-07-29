@@ -1,13 +1,18 @@
 package com.rit.canteen.sales.config;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
-/**
- * WebConfig intentionally left minimal.
- * CORS is now fully managed by SecurityConfig.corsConfigurationSource()
- * to avoid duplicate/conflicting CORS headers.
- */
 @Configuration
-public class WebConfig {
-    // CORS handled by SecurityConfig — do not add CorsRegistry here
+public class WebConfig implements WebMvcConfigurer {
+
+    @Autowired
+    private DeveloperApiLogInterceptor logInterceptor;
+
+    @Override
+    public void addInterceptors(InterceptorRegistry registry) {
+        registry.addInterceptor(logInterceptor).addPathPatterns("/api/developer/v1/**");
+    }
 }

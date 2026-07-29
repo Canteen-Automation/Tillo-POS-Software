@@ -1,8 +1,8 @@
-# Positeasy Clone Frontend (Counter/Admin)
+# Tillo Frontend (Counter/Admin)
 
 ## 🔐 Security Hardening & API Migration (Branch: krishna)
 
-This branch contains critical security updates and infrastructure changes to support JWT-based authentication across the Positeasy ecosystem.
+This branch contains critical security updates and infrastructure changes to support JWT-based authentication across the Tillo ecosystem.
 
 ### Key Changes:
 - **Authenticated API Wrapper**: Migrated from standard `fetch` to a centralized `src/api.ts` wrapper. This wrapper automatically handles:

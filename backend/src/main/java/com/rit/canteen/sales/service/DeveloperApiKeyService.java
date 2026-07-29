@@ -24,11 +24,19 @@ public class DeveloperApiKeyService {
 
     @Transactional
     public DeveloperApiKey createKey(Long userId, String userType, String ownerIdentifier, String name, boolean writeAccess, String permissions) {
+        return createKey(userId, userType, ownerIdentifier, name, writeAccess, permissions, null);
+    }
+
+    @Transactional
+    public DeveloperApiKey createKey(Long userId, String userType, String ownerIdentifier, String name, boolean writeAccess, String permissions, Long appId) {
         // Enforce the 3 key limit only for regular CUSTOMER users. SYSTEM users (admin/managers) get unlimited keys.
         if (!"SYSTEM".equalsIgnoreCase(userType)) {
             long count = repository.countByUserIdAndUserType(userId, userType);
             if (count >= 3) {
                 throw new IllegalStateException("Maximum limit of 3 API keys reached");
+            }
+            if (appId == null) {
+                throw new IllegalStateException("App ID is required for Customer keys");
             }
         }
 
@@ -39,6 +47,7 @@ public class DeveloperApiKeyService {
         key.setName(name);
         key.setWriteAccess(writeAccess);
         key.setPermissions(permissions);
+        key.setAppId(appId);
         
         // Generate a secure API key
         String prefix = writeAccess ? "DEV-W-" : "DEV-";

@@ -9,4 +9,6 @@ public interface DeveloperApiKeyRepository extends JpaRepository<DeveloperApiKey
     Optional<DeveloperApiKey> findByApiKey(String apiKey);
     List<DeveloperApiKey> findByUserIdAndUserType(Long userId, String userType);
     long countByUserIdAndUserType(Long userId, String userType);
+    List<DeveloperApiKey> findByAppId(Long appId);
+    void deleteByAppId(Long appId);
 }
