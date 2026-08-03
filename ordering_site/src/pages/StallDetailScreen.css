@@ -7,14 +7,21 @@
   position: relative;
   height: 220px;
   width: 100%;
+  z-index: 1 !important;
 }
 
 .detail-header.sticky {
   height: auto;
   padding: 12px 16px;
   background: var(--surface);
-  z-index: 100;
+  z-index: 100 !important;
   box-shadow: var(--shadow);
+}
+
+.detail-content {
+  position: relative;
+  z-index: 50 !important;
+  margin-top: -40px !important;
 }
 
 .stall-detail-page .add-to-cart-container {
@@ -77,13 +84,13 @@
 }
 
 .stall-main-card {
-  margin: -40px 16px 20px;
-  background: var(--surface);
+  margin: 0 16px 20px;
+  background: var(--surface) !important;
   border-radius: 24px;
-  padding: 24px;
+  padding: 20px;
   position: relative;
   box-shadow: var(--shadow);
-  z-index: 5;
+  z-index: 100 !important;
 }
 
 .stall-header-info {

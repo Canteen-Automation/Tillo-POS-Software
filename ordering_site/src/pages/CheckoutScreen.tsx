@@ -336,52 +336,64 @@ const CheckoutScreen: React.FC = () => {
           </div>
         </section>
 
-        <div className="order-summary-mini">
-          <div className="summary-row">
-            <span>{paymentMethod === 'RAZORPAY' ? 'Amount payable' : 'Tokens to be deducted'}</span>
-            <span className="summary-price ritz-text">
-              {paymentMethod === 'RAZORPAY' ? '₹' : '🅡'}{totalPrice.toLocaleString()}
-            </span>
+        <div className="checkout-summary-container-desktop">
+          <div className="order-summary-mini">
+            <div className="summary-row">
+              <span>{paymentMethod === 'RAZORPAY' ? 'Amount payable' : 'Tokens to be deducted'}</span>
+              <span className="summary-price ritz-text">
+                {paymentMethod === 'RAZORPAY' ? '₹' : '🅡'}{totalPrice.toLocaleString()}
+              </span>
+            </div>
+            <p className="tax-info">Inclusive of applicable item prices · No extra platform fee</p>
           </div>
-          <p className="tax-info">Inclusive of applicable item prices · No extra platform fee</p>
+
+          {statusMessage && (
+            <motion.div
+              className="insufficient-warning-premium"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              style={{ margin: '0 16px 12px' }}
+            >
+              <div className="warning-icon-wrapper">
+                <AlertCircle size={18} />
+              </div>
+              <div className="warning-content">
+                <p className="warning-instruction" style={{ margin: 0 }}>{statusMessage}</p>
+              </div>
+            </motion.div>
+          )}
+
+          {isInsufficient && paymentMethod === 'RITZ_TOKEN' && (
+            <motion.div 
+              className="insufficient-warning-premium"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+            >
+              <div className="warning-icon-wrapper token-warning-visual">
+                <img src={tokenImage} alt="" className="token-image-mini" />
+                <div className="warning-icon-overlay">
+                  <AlertCircle size={16} />
+                </div>
+              </div>
+              <div className="warning-content">
+                <div className="shortfall-amount">
+                  Short by <span className="highlight">🅡{(totalPrice - currentBalance).toLocaleString()}</span>
+                </div>
+                <p className="warning-instruction">Top up tokens, or pay online with Razorpay instead.</p>
+              </div>
+            </motion.div>
+          )}
+
+          <div className="desktop-checkout-action">
+            <button 
+              className="place-order-button ritz-order-btn"
+              onClick={handlePlaceOrder}
+              disabled={isProcessing || cart.length === 0 || (paymentMethod === 'RITZ_TOKEN' && isInsufficient)}
+            >
+              {payLabel()}
+            </button>
+          </div>
         </div>
-
-        {statusMessage && (
-          <motion.div
-            className="insufficient-warning-premium"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            style={{ margin: '0 16px 12px' }}
-          >
-            <div className="warning-icon-wrapper">
-              <AlertCircle size={18} />
-            </div>
-            <div className="warning-content">
-              <p className="warning-instruction" style={{ margin: 0 }}>{statusMessage}</p>
-            </div>
-          </motion.div>
-        )}
-
-        {isInsufficient && paymentMethod === 'RITZ_TOKEN' && (
-          <motion.div 
-            className="insufficient-warning-premium"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-          >
-            <div className="warning-icon-wrapper token-warning-visual">
-              <img src={tokenImage} alt="" className="token-image-mini" />
-              <div className="warning-icon-overlay">
-                <AlertCircle size={16} />
-              </div>
-            </div>
-            <div className="warning-content">
-              <div className="shortfall-amount">
-                Short by <span className="highlight">🅡{(totalPrice - currentBalance).toLocaleString()}</span>
-              </div>
-              <p className="warning-instruction">Top up tokens, or pay online with Razorpay instead.</p>
-            </div>
-          </motion.div>
-        )}
       </main>
 
       <div className="checkout-footer">

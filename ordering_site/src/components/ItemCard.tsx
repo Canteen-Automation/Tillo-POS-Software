@@ -97,7 +97,7 @@ const ItemCard: React.FC<ItemCardProps> = ({ item, isLast, variant = 'list' }) =
         ) : (
           <div className="list-placeholder">🍲</div>
         )}
-        {item.isPopular && <span className="bestseller-badge">Bestseller</span>}
+        {item.isPopular && item.stock !== 0 && <span className="bestseller-badge">Bestseller</span>}
         {item.stock === 0 && <span className="soldout-badge">Sold Out</span>}
       </div>
 
