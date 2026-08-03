@@ -316,14 +316,7 @@ public class DatabaseSeeder implements CommandLineRunner {
             systemUserRepository.save(admin);
             System.out.println(">>> SEEDED ADMIN MASTER USER (username: " + targetUsername + ")");
         } else {
-            SystemUser admin = existingAdmin.get();
-            admin.setPassword(passwordEncoder.encode(targetPassword));
-            admin.setRole("MASTER");
-            if (admin.getPermissions() == null || admin.getPermissions().isEmpty()) {
-                admin.setPermissions(List.of("dashboard", "sale", "customers", "purchases", "inventory", "expense", "reports", "stores", "table", "wallet", "promotions", "feedback"));
-            }
-            systemUserRepository.save(admin);
-            System.out.println(">>> VERIFIED & UPDATED ADMIN MASTER USER credentials for: " + targetUsername);
+            System.out.println(">>> ADMIN MASTER USER already exists. Skipping overwrite.");
         }
     }
 }

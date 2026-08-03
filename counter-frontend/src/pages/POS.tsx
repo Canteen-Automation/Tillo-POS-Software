@@ -49,10 +49,9 @@ const POS = () => {
   const fetchInitialData = async () => {
     try {
       setLoading(true);
-      const host = window.location.hostname;
       const [prodRes, catRes] = await Promise.all([
-        fetch(`http://${host}:8080/api/products?size=1000`),
-        fetch(`http://${host}:8080/api/products/categories`)
+        fetch(`https://cmsapi.rit-services.in/api/products?size=1000`),
+        fetch(`https://cmsapi.rit-services.in/api/products/categories`)
       ]);
 
       if (prodRes.ok) {
@@ -114,7 +113,6 @@ const POS = () => {
 
     setLoading(true);
     try {
-      const host = window.location.hostname;
       const orderData = {
         userId: 1, // Using test user ID
         totalAmount: total,
@@ -129,7 +127,7 @@ const POS = () => {
       };
 
       const token = sessionStorage.getItem('counterToken');
-      const response = await fetch(`http://${host}:8080/api/orders`, {
+      const response = await fetch(`https://cmsapi.rit-services.in/api/orders`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

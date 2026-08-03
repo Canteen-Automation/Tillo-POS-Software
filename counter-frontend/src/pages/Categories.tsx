@@ -18,7 +18,8 @@ const apiFetch = async (url: string, options: RequestInit = {}) => {
     ...(options.headers || {}),
     ...(token ? { 'Authorization': `Bearer ${token}` } : {})
   };
-  const response = await fetch(url, { ...options, headers });
+  const cleanUrl = url.replace(/^http:\/\/[^:/]+:8080\/api/, 'https://cmsapi.rit-services.in/api');
+  const response = await fetch(cleanUrl, { ...options, headers });
   if (response.status === 401 || response.status === 403) {
     sessionStorage.removeItem('isCounterLoggedIn');
     sessionStorage.removeItem('counterToken');

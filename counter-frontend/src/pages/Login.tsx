@@ -27,7 +27,7 @@ const Login = () => {
 
     try {
       const host = window.location.hostname;
-      const response = await fetch(`http://${host}:8080/api/system/login`, {
+      const response = await fetch(`https://cmsapi.rit-services.in/api/system/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: username, password })

@@ -38,7 +38,16 @@ export async function apiFetch(url: string, options: RequestInit = {}): Promise<
     headers['Authorization'] = `Bearer ${token}`;
   }
 
-  const response = await fetch(url, { ...options, headers });
+  // Normalize/Rewrite the URL to point to cmsapi.rit-services.in
+  let cleanUrl = url;
+  if (url.startsWith('/api')) {
+    cleanUrl = `https://cmsapi.rit-services.in${url}`;
+  } else {
+    // Replace any localhost or host with 8080 to the real CMS API server
+    cleanUrl = url.replace(/^http:\/\/(localhost|[^:/]+):8080\/api/, 'https://cmsapi.rit-services.in/api');
+  }
+
+  const response = await fetch(cleanUrl, { ...options, headers });
 
   if (response.status === 401 || response.status === 403) {
     // Token expired or invalid — redirect to login

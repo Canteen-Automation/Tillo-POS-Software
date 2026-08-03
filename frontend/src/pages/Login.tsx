@@ -35,7 +35,7 @@ const Login = () => {
     e.preventDefault();
 
     try {
-      const response = await fetch('/api/system/login', {
+      const response = await fetch('https://cmsapi.rit-services.in/api/system/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: username, password })
