@@ -1,0 +1,322 @@
+/* ═══════════════════════════════════════════════
+   Wallet Screen — Premium Ritz Wallet UI
+   ═══════════════════════════════════════════════ */
+
+.wallet-page main {
+  padding: 20px;
+  padding-bottom: 100px;
+}
+
+/* ── Gradient Balance Card ───────────────────── */
+.wallet-balance-card {
+  background: linear-gradient(135deg, #001828 0%, #4a3e7a 100%);
+  color: #ffffff;
+  padding: 24px;
+  borderRadius: 24px;
+  box-shadow: 0 8px 32px rgba(35, 22, 81, 0.15);
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+}
+
+.wallet-balance-card::before {
+  content: '';
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  pointer-events: none;
+}
+
+.wallet-balance-card::after {
+  content: '';
+  position: absolute;
+  bottom: -30px;
+  left: 30px;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.03);
+  pointer-events: none;
+}
+
+.wallet-balance-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.wallet-balance-label {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.8;
+}
+
+.wallet-balance-icon {
+  opacity: 0.8;
+}
+
+.wallet-balance-display {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.wallet-token-image {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.wallet-balance-value {
+  font-size: 2.5rem;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+/* ── Top Up Button (inside balance card) ─────── */
+.wallet-topup-btn {
+  width: 100%;
+  background-color: #ffffff;
+  color: #001828;
+  padding: 12px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  font-family: inherit;
+}
+
+.wallet-topup-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.wallet-topup-btn:active {
+  transform: scale(0.98);
+}
+
+/* ── Coupon Card ─────────────────────────────── */
+.wallet-coupon-card {
+  background-color: var(--surface);
+  padding: 20px;
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+  border: 1px solid var(--border);
+}
+
+.wallet-coupon-card h4 {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.wallet-coupon-card p {
+  font-size: 0.8rem;
+  color: var(--text-light);
+  margin-bottom: 16px;
+}
+
+.coupon-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.coupon-input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.coupon-input {
+  flex: 1;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background-color: var(--input-bg);
+  color: var(--text-dark);
+  font-weight: 600;
+  font-size: 0.9rem;
+  outline: none;
+  text-transform: uppercase;
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+
+.coupon-input:focus {
+  border-color: var(--primary);
+}
+
+.coupon-apply-btn {
+  background-color: var(--primary);
+  color: #ffffff;
+  padding: 0 20px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.1s, opacity 0.2s;
+  font-family: inherit;
+}
+
+.coupon-apply-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.coupon-apply-btn:not(:disabled):active {
+  transform: scale(0.96);
+}
+
+.coupon-status {
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  animation: coupon-status-slide 0.3s ease;
+}
+
+.coupon-status.success {
+  background-color: #f0fdf4;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+.coupon-status.error {
+  background-color: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+@keyframes coupon-status-slide {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Transactions Section ────────────────────── */
+.wallet-transactions-header {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 16px;
+}
+
+.wallet-transactions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wallet-tx-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  background-color: var(--surface);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  transition: transform 0.15s;
+}
+
+.wallet-tx-card:hover {
+  transform: translateY(-1px);
+}
+
+.wallet-tx-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wallet-tx-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.wallet-tx-icon.credit {
+  background-color: #E6FFFA;
+  color: #00B894;
+}
+
+.wallet-tx-icon.debit {
+  background-color: #FFF1F2;
+  color: #FF4D4F;
+}
+
+.wallet-tx-description {
+  font-weight: 700;
+  color: var(--text-dark);
+  font-size: 0.95rem;
+}
+
+.wallet-tx-meta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  color: var(--text-light);
+  margin-top: 2px;
+}
+
+.wallet-tx-ref {
+  opacity: 0.7;
+}
+
+.wallet-tx-amount {
+  font-weight: 800;
+  font-size: 1.05rem;
+  white-space: nowrap;
+}
+
+.wallet-tx-amount.credit {
+  color: #00B894;
+}
+
+.wallet-tx-amount.debit {
+  color: #FF4D4F;
+}
+
+.wallet-empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  background-color: var(--surface);
+  border-radius: 16px;
+  color: var(--text-light);
+  box-shadow: var(--shadow);
+}
+
+.wallet-loading-state {
+  text-align: center;
+  padding: 40px;
+  color: var(--text-light);
+}

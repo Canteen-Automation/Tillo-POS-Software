@@ -1,0 +1,358 @@
+/* ═══════════════════════════════════════════════
+   TopUp Screen — Premium Razorpay Recharge UI
+   ═══════════════════════════════════════════════ */
+
+.topup-page main {
+  padding-bottom: 40px;
+}
+
+/* ── Back Button ─────────────────────────────── */
+.topup-back-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-mid);
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 4px 0;
+  transition: color 0.2s;
+}
+
+.topup-back-btn:hover {
+  color: var(--text-dark);
+}
+
+/* ── Balance Card ────────────────────────────── */
+.topup-balance-card {
+  background: linear-gradient(135deg, #001828 0%, #4a3e7a 100%);
+  color: #ffffff;
+  padding: 24px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(35, 22, 81, 0.18);
+}
+
+.topup-balance-card::before {
+  content: '';
+  position: absolute;
+  top: -30px;
+  right: -30px;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.topup-balance-card::after {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  left: -20px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.balance-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  opacity: 0.8;
+  margin-bottom: 8px;
+}
+
+.balance-amount {
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+}
+
+/* ── Razorpay Info Banner ────────────────────── */
+.razorpay-info-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(var(--primary-rgb), 0.08);
+  border: 1px solid rgba(var(--primary-rgb), 0.2);
+  margin-bottom: 20px;
+}
+
+.razorpay-info-banner .banner-icon {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.razorpay-info-banner .banner-text {
+  font-size: 0.85rem;
+  color: var(--text-mid);
+  line-height: 1.4;
+}
+
+.razorpay-info-banner .banner-text strong {
+  color: var(--text-dark);
+  display: block;
+  margin-bottom: 2px;
+}
+
+/* ── Form Styles ─────────────────────────────── */
+.topup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.topup-form label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-mid);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.amount-input-wrapper {
+  position: relative;
+}
+
+.amount-input-wrapper .currency-symbol {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--primary);
+  pointer-events: none;
+}
+
+.amount-input-wrapper input {
+  width: 100%;
+  padding: 16px 16px 16px 40px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  border-radius: 16px;
+  border: 2px solid var(--border);
+  background-color: var(--surface);
+  color: var(--text-dark);
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s;
+  font-family: inherit;
+}
+
+.amount-input-wrapper input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(var(--primary-rgb), 0.1);
+}
+
+.amount-input-wrapper input::placeholder {
+  color: var(--text-light);
+  font-weight: 600;
+}
+
+/* ── Quick Presets ────────────────────────────── */
+.presets-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-light);
+  margin-bottom: 10px;
+  display: block;
+}
+
+.presets-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.preset-btn {
+  padding: 12px 6px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background-color: var(--surface);
+  color: var(--text-dark);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+  font-family: inherit;
+}
+
+.preset-btn:hover {
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.preset-btn.active {
+  background-color: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+  transform: scale(1.03);
+  box-shadow: 0 4px 12px rgba(var(--primary-rgb), 0.25);
+}
+
+/* ── Error Message ───────────────────────────── */
+.topup-error {
+  color: #FF4D4F;
+  background-color: #FFF1F2;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid #fecaca;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  animation: topup-error-shake 0.35s ease;
+}
+
+@keyframes topup-error-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); }
+}
+
+/* ── Pay Button ──────────────────────────────── */
+.topup-submit-btn {
+  background-color: var(--primary);
+  color: #ffffff;
+  padding: 16px;
+  border-radius: 16px;
+  font-weight: 800;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+  margin-top: 10px;
+  font-family: inherit;
+  position: relative;
+  overflow: hidden;
+}
+
+.topup-submit-btn:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(var(--primary-rgb), 0.3);
+}
+
+.topup-submit-btn:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+.topup-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.topup-submit-btn.processing {
+  background: linear-gradient(90deg, var(--primary), color-mix(in srgb, var(--primary) 70%, #000));
+}
+
+/* ── Shimmer animation for processing state ── */
+.topup-submit-btn.processing::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.15) 50%,
+    transparent 100%
+  );
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+/* ── Security Footer ─────────────────────────── */
+.topup-security-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-light);
+  font-size: 0.8rem;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+/* ── Success Overlay ─────────────────────────── */
+.topup-success-overlay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+  text-align: center;
+}
+
+.topup-success-icon {
+  animation: topup-success-pop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  margin-bottom: 24px;
+}
+
+@keyframes topup-success-pop {
+  0% { transform: scale(0); opacity: 0; }
+  60% { transform: scale(1.2); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.topup-success-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 12px;
+}
+
+.topup-success-amount {
+  color: var(--text-light);
+  font-size: 0.95rem;
+  margin-bottom: 24px;
+}
+
+.topup-success-redirect {
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.85rem;
+  animation: topup-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes topup-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* ── Conversion hint ─────────────────────────── */
+.conversion-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--text-light);
+  margin-top: 4px;
+  padding-left: 2px;
+}
+
+.conversion-hint .equals-sign {
+  color: var(--primary);
+  font-weight: 700;
+}
