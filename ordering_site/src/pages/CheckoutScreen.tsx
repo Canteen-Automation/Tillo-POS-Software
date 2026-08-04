@@ -16,6 +16,7 @@ import { useCart } from '../contexts/CartContext';
 import { useAuth } from '../contexts/AuthContext';
 import { useFood } from '../contexts/FoodContext';
 import { payAndVerify, authHeaders } from '../utils/razorpay';
+import { getApiBaseUrl } from '../utils/api';
 import './CheckoutScreen.css';
 
 type PaymentMethod = 'RITZ_TOKEN' | 'RAZORPAY';
@@ -50,7 +51,7 @@ const CheckoutScreen: React.FC = () => {
   const fetchBalance = async () => {
     if (!user) return;
     try {
-      const response = await fetch(`http://${window.location.hostname}:8080/api/wallet/balance/${user.id}`, {
+      const response = await fetch(`${getApiBaseUrl()}/api/wallet/balance/${user.id}`, {
         headers: authHeaders()
       });
       const data = await response.json();
@@ -101,7 +102,7 @@ const CheckoutScreen: React.FC = () => {
       user: { id: user.id }
     };
 
-    const response = await fetch(`http://${window.location.hostname}:8080/api/orders`, {
+    const response = await fetch(`${getApiBaseUrl()}/api/orders`, {
       method: 'POST',
       headers: authHeaders(),
       body: JSON.stringify(orderData),

@@ -10,6 +10,7 @@ import { useFood } from '../contexts/FoodContext';
 import { useCart } from '../contexts/CartContext';
 import type { FoodItem } from '../types';
 import './MyOrdersScreen.css';
+import { getApiBaseUrl } from '../utils/api';
 
 interface Order {
   id: number;
@@ -82,7 +83,7 @@ const MyOrdersScreen: React.FC = () => {
   const fetchOrders = async () => {
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch(`http://${window.location.hostname}:8080/api/orders/user/${user?.id}`, {
+      const response = await fetch(`${getApiBaseUrl()}/api/orders/user/${user?.id}`, {
         headers: {
           ...(token ? { 'Authorization': `Bearer ${token}` } : {})
         }
@@ -143,7 +144,7 @@ const MyOrdersScreen: React.FC = () => {
     setIsCancelling(true);
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch(`http://${window.location.hostname}:8080/api/orders/${orderId}/cancel`, {
+      const response = await fetch(`${getApiBaseUrl()}/api/orders/${orderId}/cancel`, {
         method: 'POST',
         headers: {
           ...(token ? { 'Authorization': `Bearer ${token}` } : {})

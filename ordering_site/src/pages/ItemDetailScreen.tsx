@@ -8,6 +8,7 @@ import { useFood } from '../contexts/FoodContext';
 import CartTab from '../components/CartTab';
 import { VegNonVegIcon } from '../components/ItemCard';
 import './ItemDetailScreen.css';
+import { getApiBaseUrl } from '../utils/api';
 
 const ItemDetailScreen: React.FC = () => {
   const { itemId } = useParams<{ itemId: string }>();
@@ -32,7 +33,7 @@ const ItemDetailScreen: React.FC = () => {
       const fetchItem = async () => {
         setIsFetching(true);
         try {
-          const response = await fetch(`http://${window.location.hostname}:8080/api/products/${itemId}`);
+          const response = await fetch(`${getApiBaseUrl()}/api/products/${itemId}`);
           if (response.ok) {
             const data = await response.json();
             
@@ -47,7 +48,7 @@ const ItemDetailScreen: React.FC = () => {
             let finalRatingCount = 0;
             try {
               const token = localStorage.getItem('token');
-              const statsRes = await fetch(`http://${window.location.hostname}:8080/api/feedback/item-stats?productName=${encodeURIComponent(data.name)}`, {
+              const statsRes = await fetch(`${getApiBaseUrl()}/api/feedback/item-stats?productName=${encodeURIComponent(data.name)}`, {
                 headers: token ? { 'Authorization': `Bearer ${token}` } : {}
               });
               if (statsRes.ok) {

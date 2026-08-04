@@ -10,6 +10,7 @@ import { useFood } from '../contexts/FoodContext';
 import { useAuth } from '../contexts/AuthContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import walletIcon from '../assets/front.webp';
+import { getApiBaseUrl } from '../utils/api';
 import './HomeScreen.css';
 
 const HomeScreen: React.FC = () => {
@@ -36,7 +37,7 @@ const HomeScreen: React.FC = () => {
 
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch(`http://${window.location.hostname}:8080/api/feedback/latest-unrated/${user?.id}`, {
+      const response = await fetch(`${getApiBaseUrl()}/api/feedback/latest-unrated/${user?.id}`, {
         headers: {
           ...(token ? { 'Authorization': `Bearer ${token}` } : {})
         }
@@ -59,7 +60,7 @@ const HomeScreen: React.FC = () => {
     
     try {
       const token = localStorage.getItem('token');
-      await fetch(`http://${window.location.hostname}:8080/api/feedback/skip/${unratedOrder.id}`, {
+      await fetch(`${getApiBaseUrl()}/api/feedback/skip/${unratedOrder.id}`, {
         method: 'POST',
         headers: {
           ...(token ? { 'Authorization': `Bearer ${token}` } : {})
@@ -80,7 +81,7 @@ const HomeScreen: React.FC = () => {
   const handleFeedbackSubmit = async (feedbackData: any) => {
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch(`http://${window.location.hostname}:8080/api/feedback/submit`, {
+      const response = await fetch(`${getApiBaseUrl()}/api/feedback/submit`, {
         method: 'POST',
         headers: { 
           'Content-Type': 'application/json',
@@ -146,7 +147,7 @@ const HomeScreen: React.FC = () => {
     const fetchSearchResults = async () => {
       setIsSearching(true);
       try {
-        const response = await fetch(`http://${window.location.hostname}:8080/api/products?search=${encodeURIComponent(debouncedSearch)}&size=100`);
+        const response = await fetch(`${getApiBaseUrl()}/api/products?search=${encodeURIComponent(debouncedSearch)}&size=100`);
         if (response.ok) {
           const data = await response.json();
           const products = data.content || data || [];

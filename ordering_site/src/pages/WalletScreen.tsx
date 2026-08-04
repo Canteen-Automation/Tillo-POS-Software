@@ -7,6 +7,7 @@ import Header from '../components/Header';
 import BottomNav from '../components/BottomNav';
 import tokenImage from '../assets/display_ritz.webp';
 import './WalletScreen.css';
+import { getApiBaseUrl } from '../utils/api';
 
 interface Transaction {
   id: number;
@@ -40,7 +41,7 @@ const WalletScreen: React.FC = () => {
     try {
       setIsLoading(true);
       // Fetch balance
-      const balanceRes = await fetch(`http://${window.location.hostname}:8080/api/wallet/balance/${user.id}`, {
+      const balanceRes = await fetch(`${getApiBaseUrl()}/api/wallet/balance/${user.id}`, {
         headers: authHeaders()
       });
       if (balanceRes.ok) {
@@ -49,7 +50,7 @@ const WalletScreen: React.FC = () => {
       }
 
       // Fetch transactions
-      const txRes = await fetch(`http://${window.location.hostname}:8080/api/wallet/transactions/${user.id}`, {
+      const txRes = await fetch(`${getApiBaseUrl()}/api/wallet/transactions/${user.id}`, {
         headers: authHeaders()
       });
       if (txRes.ok) {
@@ -71,7 +72,7 @@ const WalletScreen: React.FC = () => {
       setIsRedeeming(true);
       setRedeemStatus({ type: null, message: '' });
 
-      const response = await fetch(`http://${window.location.hostname}:8080/api/coupons/redeem`, {
+      const response = await fetch(`${getApiBaseUrl()}/api/coupons/redeem`, {
         method: 'POST',
         headers: authHeaders(),
         body: JSON.stringify({

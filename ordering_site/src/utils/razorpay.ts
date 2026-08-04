@@ -55,7 +55,9 @@ declare global {
   }
 }
 
-const API_HOST = () => `http://${window.location.hostname}:8080`;
+import { getApiBaseUrl } from './api';
+
+const API_HOST = () => getApiBaseUrl();
 
 export function authHeaders(): HeadersInit {
   const token = localStorage.getItem('token');
