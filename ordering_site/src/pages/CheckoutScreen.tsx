@@ -8,7 +8,7 @@ import {
   PlusCircle,
   CreditCard
 } from 'lucide-react';
-import tokenImage from '../assets/display_ritz.png';
+import tokenImage from '../assets/display_ritz.webp';
 import { motion, AnimatePresence } from 'framer-motion';
 import Header from '../components/Header';
 import StockConflictModal from '../components/StockConflictModal';

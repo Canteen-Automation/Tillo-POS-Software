@@ -1,4 +1,4 @@
-﻿import { apiFetch } from '../api';
+import { apiFetch } from '../api';
 import React, { useState, useEffect } from 'react';
 import { 
   Building2, 
@@ -14,7 +14,7 @@ import {
   Fingerprint
 } from 'lucide-react';
 import { motion } from 'framer-motion';
-import colorVector from '../assets/color-vector.png';
+import colorVector from '../assets/color-vector.webp';
 
 interface TokenTransaction {
   id: number;

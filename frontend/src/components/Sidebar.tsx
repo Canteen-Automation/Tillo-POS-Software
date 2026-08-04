@@ -19,7 +19,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 import collegeLogo from '../assets/college-logo.png';
-import colorVector from '../assets/color-vector.png';
+import colorVector from '../assets/color-vector.webp';
 
 function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));

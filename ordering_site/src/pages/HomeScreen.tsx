@@ -9,7 +9,7 @@ import FeedbackModal from '../components/FeedbackModal';
 import { useFood } from '../contexts/FoodContext';
 import { useAuth } from '../contexts/AuthContext';
 import { motion, AnimatePresence } from 'framer-motion';
-import walletIcon from '../assets/front.png';
+import walletIcon from '../assets/front.webp';
 import './HomeScreen.css';
 
 const HomeScreen: React.FC = () => {

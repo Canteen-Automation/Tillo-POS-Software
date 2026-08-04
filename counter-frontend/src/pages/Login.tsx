@@ -26,7 +26,7 @@ const Login = () => {
     e.preventDefault();
 
     try {
-      const host = window.location.hostname;
+
       const response = await fetch(`https://cmsapi.rit-services.in/api/system/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
