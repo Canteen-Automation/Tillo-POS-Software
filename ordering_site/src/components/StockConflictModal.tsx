@@ -1,6 +1,5 @@
 import React from 'react';
 import { AlertTriangle, Trash2, Edit2, X } from 'lucide-react';
-import { motion } from 'framer-motion';
 
 interface StockConflict {
   productId: number;
@@ -34,10 +33,7 @@ const StockConflictModal: React.FC<StockConflictModalProps> = ({
       pointerEvents: 'auto'
     }}>
       {/* Backdrop */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
+      <div
         onClick={onClose}
         style={{
           position: 'absolute',
@@ -48,10 +44,7 @@ const StockConflictModal: React.FC<StockConflictModalProps> = ({
       />
 
       {/* Modal Container */}
-      <motion.div
-        initial={{ scale: 0.9, opacity: 0, y: 20 }}
-        animate={{ scale: 1, opacity: 1, y: 0 }}
-        exit={{ scale: 0.9, opacity: 0, y: 20 }}
+      <div
         style={{
           position: 'relative',
           width: '100%',
@@ -166,7 +159,7 @@ const StockConflictModal: React.FC<StockConflictModalProps> = ({
         >
           Return to Cart
         </button>
-      </motion.div>
+      </div>
     </div>
   );
 };

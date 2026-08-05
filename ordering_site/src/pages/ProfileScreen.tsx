@@ -12,7 +12,6 @@ import {
   Wallet
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
-import { motion, AnimatePresence } from 'framer-motion';
 import Header from '../components/Header';
 import BottomNav from '../components/BottomNav';
 import './ProfileScreen.css';
@@ -136,21 +135,9 @@ const ProfileScreen: React.FC = () => {
         </section>
       </main>
 
-      {/* Edit Profile Modal */}
-      <AnimatePresence>
         {isEditModalOpen && (
-          <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="modal-overlay"
-          >
-            <motion.div 
-              initial={{ scale: 0.9, opacity: 0, y: 20 }}
-              animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.9, opacity: 0, y: 20 }}
-              className="modal-container"
-            >
+          <div className="modal-overlay">
+            <div className="modal-container">
               <div className="modal-header">
                 <h2>Edit Profile</h2>
                 <button type="button" className="close-btn" onClick={() => setIsEditModalOpen(false)}>
@@ -195,10 +182,9 @@ const ProfileScreen: React.FC = () => {
                   </button>
                 </div>
               </form>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         )}
-      </AnimatePresence>
 
       <BottomNav />
     </div>

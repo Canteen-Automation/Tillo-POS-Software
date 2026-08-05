@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Clock, ShoppingBag as ShoppingBagIcon, ChevronRight as ChevronRightIcon, X, RefreshCcw, AlertCircle } from 'lucide-react';
 import { QRCodeCanvas } from 'qrcode.react';
-import { motion, AnimatePresence } from 'framer-motion';
 import Header from '../components/Header';
 import BottomNav from '../components/BottomNav';
 import { useAuth } from '../contexts/AuthContext';
@@ -309,20 +308,12 @@ const MyOrdersScreen: React.FC = () => {
       </main>
 
       {/* Order Detail Modal / Overlay */}
-      <AnimatePresence>
         {selectedOrder && (
-          <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+          <div 
             className="order-detail-overlay" 
             onClick={() => setSelectedOrder(null)}
           >
-            <motion.div 
-              initial={{ y: '100%' }}
-              animate={{ y: 0 }}
-              exit={{ y: '100%' }}
-              transition={{ type: 'spring', damping: 25, stiffness: 200 }}
+            <div 
               className="order-detail-modal" 
               onClick={(e) => e.stopPropagation()}
             >
@@ -412,26 +403,13 @@ const MyOrdersScreen: React.FC = () => {
                   </button>
                 )}
               </div>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         )}
-      </AnimatePresence>
 
-      {/* Stock Alert Dialog */}
-      <AnimatePresence>
         {showStockAlert && (
-          <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="stock-alert-overlay"
-          >
-            <motion.div 
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              className="stock-alert-modal"
-            >
+          <div className="stock-alert-overlay">
+            <div className="stock-alert-modal">
               <div className="alert-icon-wrapper">
                 <AlertCircle size={32} />
               </div>
@@ -460,10 +438,9 @@ const MyOrdersScreen: React.FC = () => {
                   Discard
                 </button>
               </div>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         )}
-      </AnimatePresence>
 
       <BottomNav />
     </div>

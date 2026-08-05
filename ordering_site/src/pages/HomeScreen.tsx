@@ -8,7 +8,6 @@ import BottomNav from '../components/BottomNav';
 import FeedbackModal from '../components/FeedbackModal';
 import { useFood } from '../contexts/FoodContext';
 import { useAuth } from '../contexts/AuthContext';
-import { motion, AnimatePresence } from 'framer-motion';
 import walletIcon from '../assets/front.webp';
 import { getApiBaseUrl } from '../utils/api';
 import './HomeScreen.css';
@@ -382,12 +381,8 @@ const HomeScreen: React.FC = () => {
       <CartTab />
       <BottomNav />
 
-      <AnimatePresence>
         {showFeedbackSnackbar && unratedOrder && !showFeedbackModal && (
-          <motion.div 
-            initial={{ y: 100, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: 100, opacity: 0 }}
+          <div 
             className="feedback-snackbar"
             onClick={() => setShowFeedbackModal(true)}
           >
@@ -403,11 +398,9 @@ const HomeScreen: React.FC = () => {
             <div className="feedback-snackbar-action">
               <ChevronRight size={20} />
             </div>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
 
-      <AnimatePresence>
         {showFeedbackModal && unratedOrder && (
           <FeedbackModal 
             order={unratedOrder}
@@ -417,7 +410,6 @@ const HomeScreen: React.FC = () => {
             onSubmit={handleFeedbackSubmit}
           />
         )}
-      </AnimatePresence>
     </div>
   );
 };

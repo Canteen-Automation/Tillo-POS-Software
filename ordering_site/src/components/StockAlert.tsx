@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react';
 import { AlertCircle, X } from 'lucide-react';
 import { useCart } from '../contexts/CartContext';
-import { motion, AnimatePresence } from 'framer-motion';
 
 const StockAlert: React.FC = () => {
   const { stockError, clearStockError } = useCart();
@@ -15,53 +14,48 @@ const StockAlert: React.FC = () => {
     }
   }, [stockError, clearStockError]);
 
+  if (!stockError) return null;
+
   return (
-    <AnimatePresence>
-      {stockError && (
-        <motion.div
-          initial={{ opacity: 0, y: -50, scale: 0.9 }}
-          animate={{ opacity: 1, y: 16, scale: 1 }}
-          exit={{ opacity: 0, y: -20, scale: 0.95 }}
-          style={{
-            position: 'fixed',
-            top: 0,
-            left: '50%',
-            transform: 'translateX(-50%)',
-            zIndex: 9999,
-            width: 'calc(100% - 32px)',
-            maxWidth: '400px',
-            backgroundColor: '#FF4D4F',
-            color: '#ffffff',
-            padding: '12px 16px',
-            borderRadius: '12px',
-            boxShadow: '0 8px 24px rgba(255, 77, 79, 0.25)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '12px'
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <AlertCircle size={20} style={{ flexShrink: 0 }} />
-            <span style={{ fontSize: '0.85rem', fontWeight: 600 }}>{stockError}</span>
-          </div>
-          <button 
-            onClick={clearStockError} 
-            style={{ 
-              border: 'none', 
-              color: '#ffffff', 
-              cursor: 'pointer',
-              display: 'flex',
-              padding: '4px',
-              borderRadius: '50%',
-              backgroundColor: 'rgba(255, 255, 255, 0.15)'
-            }}
-          >
-            <X size={14} />
-          </button>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <div
+      style={{
+        position: 'fixed',
+        top: '16px',
+        left: '50%',
+        transform: 'translateX(-50%)',
+        zIndex: 9999,
+        width: 'calc(100% - 32px)',
+        maxWidth: '400px',
+        backgroundColor: '#FF4D4F',
+        color: '#ffffff',
+        padding: '12px 16px',
+        borderRadius: '12px',
+        boxShadow: '0 8px 24px rgba(255, 77, 79, 0.25)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: '12px'
+      }}
+    >
+      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <AlertCircle size={20} style={{ flexShrink: 0 }} />
+        <span style={{ fontSize: '0.85rem', fontWeight: 600 }}>{stockError}</span>
+      </div>
+      <button 
+        onClick={clearStockError} 
+        style={{ 
+          border: 'none', 
+          color: '#ffffff', 
+          cursor: 'pointer',
+          display: 'flex',
+          padding: '4px',
+          borderRadius: '50%',
+          backgroundColor: 'rgba(255, 255, 255, 0.15)'
+        }}
+      >
+        <X size={14} />
+      </button>
+    </div>
   );
 };
 

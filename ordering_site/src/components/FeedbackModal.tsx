@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { Star } from 'lucide-react';
-import { motion } from 'framer-motion';
 import './FeedbackModal.css';
 
 interface OrderItem {
@@ -74,9 +73,7 @@ const FeedbackModal: React.FC<FeedbackModalProps> = ({ order, userName, userId, 
 
   return (
     <div className="feedback-overlay" onClick={onClose}>
-      <motion.div 
-        initial={{ scale: 0.9, opacity: 0, y: 20 }}
-        animate={{ scale: 1, opacity: 1, y: 0 }}
+      <div 
         className="feedback-modal" 
         onClick={e => e.stopPropagation()}
       >
@@ -133,7 +130,7 @@ const FeedbackModal: React.FC<FeedbackModalProps> = ({ order, userName, userId, 
             {isSubmitting ? 'Sending...' : 'Submit Rating'}
           </button>
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 };

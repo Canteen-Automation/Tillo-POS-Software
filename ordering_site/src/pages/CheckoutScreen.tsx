@@ -9,7 +9,6 @@ import {
   CreditCard
 } from 'lucide-react';
 import tokenImage from '../assets/display_ritz.webp';
-import { motion, AnimatePresence } from 'framer-motion';
 import Header from '../components/Header';
 import StockConflictModal from '../components/StockConflictModal';
 import { useCart } from '../contexts/CartContext';
@@ -287,13 +286,11 @@ const CheckoutScreen: React.FC = () => {
                 <div className="payment-name-row">
                   <span className="payment-name">Pay with Ritz Tokens</span>
                   {isInsufficient && (
-                    <motion.span 
-                      initial={{ scale: 0.9, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
+                    <span 
                       className="status-badge-premium error"
                     >
                       Insufficient
-                    </motion.span>
+                    </span>
                   )}
                 </div>
                 <div className="wallet-balance-info">
@@ -312,18 +309,16 @@ const CheckoutScreen: React.FC = () => {
             </div>
 
             {isInsufficient && (
-              <motion.button 
+              <button 
                 className="add-tokens-checkout-btn"
                 onClick={() => navigate('/topup')}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
               >
                 <div className="btn-content">
                   <PlusCircle size={20} />
                   <span>Top up Ritz Tokens</span>
                 </div>
                 <ChevronRight size={18} />
-              </motion.button>
+              </button>
             )}
           </div>
 
@@ -349,10 +344,8 @@ const CheckoutScreen: React.FC = () => {
           </div>
 
           {statusMessage && (
-            <motion.div
+            <div
               className="insufficient-warning-premium"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
               style={{ margin: '0 16px 12px' }}
             >
               <div className="warning-icon-wrapper">
@@ -361,14 +354,12 @@ const CheckoutScreen: React.FC = () => {
               <div className="warning-content">
                 <p className="warning-instruction" style={{ margin: 0 }}>{statusMessage}</p>
               </div>
-            </motion.div>
+            </div>
           )}
 
           {isInsufficient && paymentMethod === 'RITZ_TOKEN' && (
-            <motion.div 
+            <div 
               className="insufficient-warning-premium"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
             >
               <div className="warning-icon-wrapper token-warning-visual">
                 <img src={tokenImage} alt="" className="token-image-mini" />
@@ -382,7 +373,7 @@ const CheckoutScreen: React.FC = () => {
                 </div>
                 <p className="warning-instruction">Top up tokens, or pay online with Razorpay instead.</p>
               </div>
-            </motion.div>
+            </div>
           )}
 
           <div className="desktop-checkout-action">
@@ -407,7 +398,6 @@ const CheckoutScreen: React.FC = () => {
         </button>
       </div>
 
-      <AnimatePresence>
         {showConflictModal && (
           <StockConflictModal 
             conflicts={stockConflicts}
@@ -416,7 +406,6 @@ const CheckoutScreen: React.FC = () => {
             onClose={() => navigate('/cart')}
           />
         )}
-      </AnimatePresence>
     </div>
   );
 };

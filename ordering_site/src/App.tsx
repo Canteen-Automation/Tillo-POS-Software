@@ -1,6 +1,5 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { lazy, Suspense } from 'react';
-import { MotionConfig } from 'framer-motion';
 import { CartProvider } from './contexts/CartContext';
 import { AuthProvider } from './contexts/AuthContext';
 import { FoodProvider } from './contexts/FoodContext';
@@ -39,8 +38,7 @@ function App() {
         <FoodProvider>
           <CartProvider>
             <StockAlert />
-            <MotionConfig skipAnimations={true}>
-              <Router>
+            <Router>
                 <Suspense fallback={<LoadingFallback />}>
                   <Routes>
                     <Route path="/login" element={<LoginScreen />} />
@@ -115,7 +113,6 @@ function App() {
                   </Routes>
                 </Suspense>
               </Router>
-            </MotionConfig>
           </CartProvider>
         </FoodProvider>
       </AuthProvider>
